@@ -19,7 +19,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Business & Technical Enquiries"
         title="Connect with Shri Shyam Corporation."
-        description="Discuss product grades (P1 and TR), physical form preferences (Powder or Beads), grade data sheets, or commercial supply requirements directly with our team."
+        description="Discuss product grades (PI and TR), physical form preferences (Powder or Beads), grade data sheets, or commercial supply requirements directly with our team."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 

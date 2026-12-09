@@ -6,9 +6,9 @@ Industrial B2B website demonstration for **Shri Shyam Corporation**, manufacturi
 
 - `/` — Homepage (Hero, Company Introduction, 4-Grade Product Preview, 5-Sector Applications Showcase, Why SS Carbon, Quality & Grade Testing, Sustainability, Contact CTA)
 - `/about` — Company profile & supplied packaging reference
-- `/products` — Filterable catalogue (`All Products`, `P1`, `TR`, `Powder`, `Beads`)
-- `/products/p1-powder` — SS Carbon – P1 Powder
-- `/products/p1-beads` — SS Carbon – P1 Beads
+- `/products` — Filterable catalogue (`All Products`, `PI`, `TR`, `Powder`, `Beads`)
+- `/products/pi-powder` — SS Carbon – PI Powder
+- `/products/pi-beads` — SS Carbon – PI Beads
 - `/products/tr-powder` — SS Carbon – TR Powder
 - `/products/tr-beads` — SS Carbon – TR Beads
 - `/applications` — Industrial B2B target sectors

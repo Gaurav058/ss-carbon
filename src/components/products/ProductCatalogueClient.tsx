@@ -5,14 +5,14 @@ import { PRODUCTS, ProductVariant } from "@/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 import { cn } from "@/lib/utils";
 
-type FilterKey = "ALL" | "P1" | "TR" | "Powder" | "Beads";
+type FilterKey = "ALL" | "PI" | "TR" | "Powder" | "Beads";
 
 const FILTERS: { key: FilterKey; label: string; count: number }[] = [
   { key: "ALL", label: "All Products", count: PRODUCTS.length },
   {
-    key: "P1",
-    label: "P1",
-    count: PRODUCTS.filter((p) => p.grade === "P1").length,
+    key: "PI",
+    label: "PI",
+    count: PRODUCTS.filter((p) => p.grade === "PI").length,
   },
   {
     key: "TR",
@@ -36,8 +36,8 @@ export function ProductCatalogueClient() {
 
   const filteredProducts: ProductVariant[] = useMemo(() => {
     switch (activeFilter) {
-      case "P1":
-        return PRODUCTS.filter((p) => p.grade === "P1");
+      case "PI":
+        return PRODUCTS.filter((p) => p.grade === "PI");
       case "TR":
         return PRODUCTS.filter((p) => p.grade === "TR");
       case "Powder":

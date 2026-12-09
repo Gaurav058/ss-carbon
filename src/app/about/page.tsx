@@ -108,7 +108,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-lg bg-[#101316] border border-[#DCDCD6]">
                   <Image
                     src={COMPANY.packagingReference.image}
-                    alt="Original SS Carbon 20 KG P1 Powder industrial packaging artwork"
+                    alt="Original SS Carbon 20 KG PI Powder industrial packaging artwork"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-contain p-3"
@@ -117,7 +117,7 @@ export default function AboutPage() {
                 <p className="mt-3 text-xs leading-relaxed text-[#646B6E]">
                   Reference packaging supplied by Shri Shyam Corporation showing{" "}
                   <strong className="text-[#101316]">SS Carbon</strong> branding,
-                  Grade <strong className="text-[#101316]">P1</strong>, Net Weight{" "}
+                  Grade <strong className="text-[#101316]">PI</strong>, Net Weight{" "}
                   <strong className="text-[#101316]">20 KG</strong>, Form{" "}
                   <strong className="text-[#101316]">Powder</strong>, ISO 9001:2015
                   statement, and Made in India origin.

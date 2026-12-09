@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -49,6 +49,10 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  if (slug === "p1-powder") redirect("/products/pi-powder");
+  if (slug === "p1-beads") redirect("/products/pi-beads");
+
   const product = getProductBySlug(slug);
 
   if (!product) {
@@ -57,7 +61,7 @@ export default async function ProductDetailPage({
 
   const related = getRelatedProducts(product.slug);
   const isPowder = product.form === "Powder";
-  const isP1 = product.grade === "P1";
+  const isPI = product.grade === "PI";
 
   return (
     <>
@@ -271,7 +275,7 @@ export default async function ProductDetailPage({
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
                   <Package className="h-4 w-4 text-[#347CA6]" />
                   <span>
-                    {isP1 && isPowder
+                    {isPI && isPowder
                       ? "Confirmed 20 KG Packaging Reference"
                       : "SS Carbon Brand Packaging Reference"}
                   </span>
@@ -279,16 +283,16 @@ export default async function ProductDetailPage({
                 <div className="relative aspect-[3/4] max-h-[260px] w-full overflow-hidden rounded-lg bg-[#101316]">
                   <Image
                     src={COMPANY.packagingReference.image}
-                    alt="SS Carbon 20 KG P1 Powder packaging reference"
+                    alt="SS Carbon 20 KG PI Powder packaging reference"
                     fill
                     sizes="(max-width: 1024px) 100vw, 35vw"
                     className="object-contain p-2.5"
                   />
                 </div>
                 <p className="text-xs leading-relaxed text-[#646B6E]">
-                  {isP1 && isPowder
-                    ? "Supplied packaging artwork confirms SS Carbon Grade P1, Powder form, 20 KG Net Weight, ISO 9001:2015 certification note, and Made in India."
-                    : "Packaging visual shown is the supplied SS Carbon Grade P1 (20 KG Powder) reference bag. Packaging configuration for this grade/form is confirmed on order enquiry."}
+                  {isPI && isPowder
+                    ? "Supplied packaging artwork confirms SS Carbon Grade PI, Powder form, 20 KG Net Weight, ISO 9001:2015 certification note, and Made in India."
+                    : "Packaging visual shown is the supplied SS Carbon Grade PI (20 KG Powder) reference bag. Packaging configuration for this grade/form is confirmed on order enquiry."}
                 </p>
               </div>
             </div>

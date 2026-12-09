@@ -9,7 +9,7 @@ export const COMPANY = {
   certificationNote: "ISO 9001:2015 Certified Company (as stated on product packaging)",
   packagingReference: {
     brand: "SS Carbon",
-    gradeShown: "P1",
+    gradeShown: "PI",
     netWeight: "20 KG",
     formShown: "Powder",
     origin: "Made in India",

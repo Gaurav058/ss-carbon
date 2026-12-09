@@ -43,7 +43,7 @@ export const QUALITY_CATEGORIES: TestingCategory[] = [
       "Fines content",
       "Handling & feeding behaviour",
     ],
-    note: "Specifically relevant to SS Carbon P1 Beads and SS Carbon TR Beads for low-dust industrial transfer.",
+    note: "Specifically relevant to SS Carbon PI Beads and SS Carbon TR Beads for low-dust industrial transfer.",
   },
 ];
 

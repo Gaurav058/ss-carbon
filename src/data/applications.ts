@@ -24,7 +24,7 @@ export const APPLICATIONS: IndustryApplication[] = [
     rcbRelevance:
       "Recovered Carbon Black (rCB) is evaluated by tyre compounders as a circular carbonaceous raw material within rubber mixing processes, subject to grade-specific technical validation and compound testing.",
     formNote:
-      "Available for technical evaluation in both Powder and Beads forms across P1 and TR grades.",
+      "Available for technical evaluation in both Powder and Beads forms across PI and TR grades.",
   },
   {
     slug: "conveyor-belt-manufacturing",
@@ -54,7 +54,7 @@ export const APPLICATIONS: IndustryApplication[] = [
     rcbRelevance:
       "Recovered Carbon Black in fine powder form may be evaluated by coating formulators looking for alternative black carbonaceous pigments, subject to particle-size and dispersion testing.",
     formNote:
-      "Powder grades (P1 Powder and TR Powder) are typically prioritized for milling and dispersion trials.",
+      "Powder grades (PI Powder and TR Powder) are typically prioritized for milling and dispersion trials.",
   },
   {
     slug: "printing-inks",

@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     template: "%s | SS Carbon — Shri Shyam Corporation",
   },
   description:
-    "Shri Shyam Corporation manufactures Recovered Carbon Black (rCB) under the SS Carbon brand in Jaipur, India. Available in P1 and TR grades across Powder and Beads forms.",
+    "Shri Shyam Corporation manufactures Recovered Carbon Black (rCB) under the SS Carbon brand in Jaipur, India. Available in PI and TR grades across Powder and Beads forms.",
   keywords: [
     "Recovered Carbon Black",
     "rCB",
     "SS Carbon",
     "Shri Shyam Corporation",
-    "SS Carbon P1 Powder",
-    "SS Carbon P1 Beads",
+    "SS Carbon PI Powder",
+    "SS Carbon PI Beads",
     "SS Carbon TR Powder",
     "SS Carbon TR Beads",
     "Recovered Carbon Black India",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: "SS Carbon — Shri Shyam Corporation",
     title: "SS Carbon | Recovered Carbon Black — Shri Shyam Corporation",
     description:
-      "Manufacturing Recovered Carbon Black (rCB) in India across P1 and TR grades in Powder and Beads forms for industrial B2B applications.",
+      "Manufacturing Recovered Carbon Black (rCB) in India across PI and TR grades in Powder and Beads forms for industrial B2B applications.",
     images: [
       {
         url: "/assets/industrial/hero-rcb-lab.jpeg",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SS Carbon | Recovered Carbon Black — Shri Shyam Corporation",
     description:
-      "Recovered Carbon Black (rCB) in P1 & TR grades, Powder & Beads forms. Manufactured in India by Shri Shyam Corporation.",
+      "Recovered Carbon Black (rCB) in PI & TR grades, Powder & Beads forms. Manufactured in India by Shri Shyam Corporation.",
     images: ["/assets/industrial/hero-rcb-lab.jpeg"],
   },
   robots: {

@@ -7,7 +7,7 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 export const metadata: Metadata = {
   title: "Products — Recovered Carbon Black Grades",
   description:
-    "Explore all four SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: P1 Powder, P1 Beads, TR Powder, and TR Beads.",
+    "Explore all four SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: PI Powder, PI Beads, TR Powder, and TR Beads.",
 };
 
 export default function ProductsPage() {
@@ -28,7 +28,7 @@ export default function ProductsPage() {
 
       <ContactCTA
         title="Need a Grade Data Sheet or Material Sample?"
-        description="Specify your required grade (P1 or TR) and form (Powder or Beads) to discuss technical parameters and dispatch."
+        description="Specify your required grade (PI or TR) and form (Powder or Beads) to discuss technical parameters and dispatch."
       />
     </>
   );

@@ -8,7 +8,7 @@ const PILLARS = [
     icon: Layers,
     title: "Multiple Product Grades",
     description:
-      "Supplied in distinct P1 and TR grades so technical purchasing teams can evaluate the right material match for internal trials.",
+      "Supplied in distinct PI and TR grades so technical purchasing teams can evaluate the right material match for internal trials.",
   },
   {
     icon: Boxes,

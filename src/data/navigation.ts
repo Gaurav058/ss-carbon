@@ -18,17 +18,17 @@ export const PRODUCT_DROPDOWN_LINKS = [
   {
     label: "All Products Overview",
     href: "/products",
-    sublabel: "Compare P1 & TR across Powder and Beads",
+    sublabel: "Compare PI & TR across Powder and Beads",
   },
   {
-    label: "SS Carbon – P1 Powder",
-    href: "/products/p1-powder",
-    sublabel: "Grade P1 • Powder Form",
+    label: "SS Carbon – PI Powder",
+    href: "/products/pi-powder",
+    sublabel: "Grade PI • Powder Form",
   },
   {
-    label: "SS Carbon – P1 Beads",
-    href: "/products/p1-beads",
-    sublabel: "Grade P1 • Beads Form",
+    label: "SS Carbon – PI Beads",
+    href: "/products/pi-beads",
+    sublabel: "Grade PI • Beads Form",
   },
   {
     label: "SS Carbon – TR Powder",

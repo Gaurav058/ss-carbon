@@ -45,7 +45,7 @@ export function CompanyIntro() {
                   Confirmed Packaging
                 </div>
                 <div className="mt-1.5 text-sm font-semibold text-[#101316]">
-                  20 KG Industrial Bag (Grade P1 Powder Reference)
+                  20 KG Industrial Bag (Grade PI Powder Reference)
                 </div>
               </div>
               <div className="bg-white p-5">

@@ -1,4 +1,4 @@
-export type ProductGrade = "P1" | "TR";
+export type ProductGrade = "PI" | "TR";
 export type ProductForm = "Powder" | "Beads";
 
 export interface ProductVariant {
@@ -23,29 +23,29 @@ export interface ProductVariant {
 
 export const PRODUCTS: ProductVariant[] = [
   {
-    slug: "p1-powder",
-    id: "ss-carbon-p1-powder",
-    name: "SS Carbon – P1 Powder",
-    shortName: "P1 Powder",
-    grade: "P1",
+    slug: "pi-powder",
+    id: "ss-carbon-pi-powder",
+    name: "SS Carbon – PI Powder",
+    shortName: "PI Powder",
+    grade: "PI",
     form: "Powder",
-    image: "/assets/products/p1-powder.jpg",
+    image: "/assets/products/pi-powder.jpg",
     imageAlt:
-      "SS Carbon P1 Powder — fine black Recovered Carbon Black powder manufactured by Shri Shyam Corporation",
+      "SS Carbon PI Powder — fine black Recovered Carbon Black powder manufactured by Shri Shyam Corporation",
     isIllustrativeVisual: false,
     visualNotice:
       "Based on authentic SS Carbon recovered carbon black powder reference.",
     packagingNote:
-      "Supplied in 20 KG black industrial packaging marked SS Carbon Grade P1 (Powder), Made in India.",
+      "Supplied in 20 KG black industrial packaging marked SS Carbon Grade PI (Powder), Made in India.",
     summary:
-      "Recovered Carbon Black Grade P1 supplied in fine Powder form for industrial compounding, dispersion, and bulk raw material requirements.",
+      "Recovered Carbon Black Grade PI supplied in fine Powder form for industrial compounding, dispersion, and bulk raw material requirements.",
     overview:
-      "SS Carbon – P1 Powder is a Recovered Carbon Black (rCB) grade manufactured in India by Shri Shyam Corporation. Supplied in milled powder form, it is structured for industrial buyers seeking a consistent carbonaceous raw material for evaluation across rubber, coatings, ink, and polymer processing workflows.",
+      "SS Carbon – PI Powder is a Recovered Carbon Black (rCB) grade manufactured in India by Shri Shyam Corporation. Supplied in milled powder form, it is structured for industrial buyers seeking a consistent carbonaceous raw material for evaluation across rubber, coatings, ink, and polymer processing workflows.",
     characteristics: [
-      "Grade identification: P1",
+      "Grade identification: PI",
       "Physical form: Powder",
       "Country of origin: India",
-      "Standard packaging reference: 20 KG bag (Grade P1 Powder)",
+      "Standard packaging reference: 20 KG bag (Grade PI Powder)",
       "Technical specifications available on request",
     ],
     testingFocus: [
@@ -64,26 +64,26 @@ export const PRODUCTS: ProductVariant[] = [
     specAvailability: "Technical specifications available on request.",
   },
   {
-    slug: "p1-beads",
-    id: "ss-carbon-p1-beads",
-    name: "SS Carbon – P1 Beads",
-    shortName: "P1 Beads",
-    grade: "P1",
+    slug: "pi-beads",
+    id: "ss-carbon-pi-beads",
+    name: "SS Carbon – PI Beads",
+    shortName: "PI Beads",
+    grade: "PI",
     form: "Beads",
-    image: "/assets/products/p1-beads.jpg",
+    image: "/assets/products/pi-beads.jpg",
     imageAlt:
-      "Illustrative visual of SS Carbon P1 Beads — spherical Recovered Carbon Black beads",
+      "Illustrative visual of SS Carbon PI Beads — spherical Recovered Carbon Black beads",
     isIllustrativeVisual: true,
     visualNotice:
-      "Illustrative bead visual — representative representation until actual P1 bead photography is supplied.",
+      "Illustrative bead visual — representative representation until actual PI bead photography is supplied.",
     packagingNote:
       "Packaging format and net weight options confirmed upon bulk order enquiry.",
     summary:
-      "Recovered Carbon Black Grade P1 processed in Beads form to support cleaner material handling, automated dosing, and bulk industrial feeding.",
+      "Recovered Carbon Black Grade PI processed in Beads form to support cleaner material handling, automated dosing, and bulk industrial feeding.",
     overview:
-      "SS Carbon – P1 Beads delivers the P1 grade of Recovered Carbon Black in a structured bead form manufactured by Shri Shyam Corporation in India. The beaded format is intended for industrial production lines where low-dust handling, controlled flowability, and hopper feeding are prioritized during technical evaluation.",
+      "SS Carbon – PI Beads delivers the PI grade of Recovered Carbon Black in a structured bead form manufactured by Shri Shyam Corporation in India. The beaded format is intended for industrial production lines where low-dust handling, controlled flowability, and hopper feeding are prioritized during technical evaluation.",
     characteristics: [
-      "Grade identification: P1",
+      "Grade identification: PI",
       "Physical form: Beads",
       "Country of origin: India",
       "Bead form designed for industrial handling & bulk feeding",

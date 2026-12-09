@@ -14,7 +14,7 @@ export function ProductPreview() {
           <SectionHeading
             eyebrow="Our Grades"
             title="Explore Our Recovered Carbon Black Grades."
-            description="Four individual product variants across P1 and TR grades in Powder and Beads forms, manufactured for industrial procurement and technical evaluation."
+            description="Four individual product variants across PI and TR grades in Powder and Beads forms, manufactured for industrial procurement and technical evaluation."
             tone="light"
             accent="blue"
             className="max-w-2xl"
