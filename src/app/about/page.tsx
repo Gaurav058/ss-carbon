@@ -52,11 +52,11 @@ export default function AboutPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
-      {/* Company Introduction & Packaging Authenticity */}
+      {/* Company Introduction */}
       <section className="bg-[#F5F5F1] text-[#101316] py-20 lg:py-24 border-b border-[#DCDCD6]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-6 space-y-6">
               <SectionHeading
                 eyebrow="Company Profile"
                 title="Focused on Recovered Carbon Black Manufacturing in India."
@@ -81,84 +81,58 @@ export default function AboutPage() {
                 teams, compounders, and distributors across India, backed by
                 transparent communication and sample-based technical evaluation.
               </p>
-
-              {/* Verified Facts Table */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
-                    Legal Entity
-                  </div>
-                  <div className="mt-1 font-display text-base font-bold text-[#101316]">
-                    {COMPANY.legalName}
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
-                    Product Brand
-                  </div>
-                  <div className="mt-1 font-display text-base font-bold text-[#101316]">
-                    {COMPANY.brandName} ({COMPANY.tagline})
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
-                    Quality System Reference
-                  </div>
-                  <div className="mt-1 font-display text-base font-bold text-[#101316]">
-                    ISO 9001:2015 Certified Company
-                  </div>
-                  <div className="mt-0.5 text-xs text-[#646B6E]">
-                    As indicated on supplied product packaging
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
-                    Direct Contact
-                  </div>
-                  <div className="mt-1.5 flex flex-col gap-1 font-display text-sm font-bold text-[#101316]">
-                    {COMPANY.contact.phones.map((phone) => (
-                      <a
-                        key={phone.whatsappNumber}
-                        href={phone.href}
-                        className="hover:text-[#347CA6] transition-colors"
-                      >
-                        {phone.display}
-                      </a>
-                    ))}
-                    <a
-                      href={COMPANY.contact.emailHref}
-                      className="text-xs font-semibold text-[#347CA6] hover:underline break-all pt-0.5"
-                    >
-                      {COMPANY.contact.email}
-                    </a>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Supplied Packaging & Facility Reference */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-xl border border-[#DCDCD6] bg-white p-6">
-                <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#347CA6] mb-3">
-                  Supplied Product Packaging Reference
+            {/* Verified Facts Table */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
+                  Legal Entity
                 </div>
-                <div className="relative aspect-[3/4] max-h-[380px] w-full overflow-hidden rounded-lg bg-[#101316] border border-[#DCDCD6]">
-                  <Image
-                    src={COMPANY.packagingReference.image}
-                    alt="Original SS Carbon 20 KG PI Powder industrial packaging artwork"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-contain p-3"
-                  />
+                <div className="mt-1 font-display text-base font-bold text-[#101316]">
+                  {COMPANY.legalName}
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-[#646B6E]">
-                  Reference packaging supplied by Shri Shyam Corporation showing{" "}
-                  <strong className="text-[#101316]">SS Carbon</strong> branding,
-                  Grade <strong className="text-[#101316]">PI</strong>, Net Weight{" "}
-                  <strong className="text-[#101316]">20 KG</strong>, Form{" "}
-                  <strong className="text-[#101316]">Powder</strong>, ISO 9001:2015
-                  statement, and Made in India origin.
-                </p>
+              </div>
+              <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
+                  Product Brand
+                </div>
+                <div className="mt-1 font-display text-base font-bold text-[#101316]">
+                  {COMPANY.brandName} ({COMPANY.tagline})
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
+                  Quality System Reference
+                </div>
+                <div className="mt-1 font-display text-base font-bold text-[#101316]">
+                  ISO 9001:2015 Certified Company
+                </div>
+                <div className="mt-0.5 text-xs text-[#646B6E]">
+                  As indicated on supplied product packaging
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#DCDCD6] bg-white p-5">
+                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
+                  Direct Contact
+                </div>
+                <div className="mt-1.5 flex flex-col gap-1 font-display text-sm font-bold text-[#101316]">
+                  {COMPANY.contact.phones.map((phone) => (
+                    <a
+                      key={phone.whatsappNumber}
+                      href={phone.href}
+                      className="hover:text-[#347CA6] transition-colors"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                  <a
+                    href={COMPANY.contact.emailHref}
+                    className="text-xs font-semibold text-[#347CA6] hover:underline break-all pt-0.5"
+                  >
+                    {COMPANY.contact.email}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
