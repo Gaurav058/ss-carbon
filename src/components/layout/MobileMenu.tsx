@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, MessageSquare, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, MessageSquare, Phone, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { NAV_ITEMS, PRODUCT_DROPDOWN_LINKS } from "@/data/navigation";
 import { COMPANY } from "@/data/company";
@@ -139,7 +139,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           })}
         </nav>
 
-        <div className="px-5 py-6 border-t border-white/10 bg-[#171A1C] space-y-3 shrink-0">
+        <div className="px-5 py-6 border-t border-white/10 bg-[#171A1C] space-y-2.5 shrink-0">
           <Link
             href="/contact"
             onClick={onClose}
@@ -147,23 +147,41 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           >
             Get in Touch
           </Link>
-          <a
-            href={buildWhatsAppUrl(COMPANY.contact.defaultWhatsAppMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-[#76A987]/50 text-[#76A987] h-11 text-sm font-medium hover:bg-[#76A987]/10 transition-colors"
-          >
-            <MessageSquare className="h-4 w-4" />
-            WhatsApp Enquiry
-          </a>
-          <a
-            href={COMPANY.contact.phoneHref}
-            className="flex items-center justify-center gap-2 pt-2 text-xs text-[#A3A9AA] hover:text-white transition-colors"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            {COMPANY.contact.phoneDisplay}
-          </a>
+          {COMPANY.contact.phones.map((phone) => (
+            <a
+              key={phone.whatsappNumber}
+              href={buildWhatsAppUrl(
+                COMPANY.contact.defaultWhatsAppMessage,
+                phone.whatsappNumber
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-[#76A987]/50 text-[#76A987] h-10 text-xs font-medium hover:bg-[#76A987]/10 transition-colors"
+            >
+              <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+              WhatsApp: {phone.display}
+            </a>
+          ))}
+          <div className="pt-2 space-y-1.5 border-t border-white/10">
+            {COMPANY.contact.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="flex items-center justify-center gap-2 text-xs text-[#A3A9AA] hover:text-white transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0" />
+                {phone.display}
+              </a>
+            ))}
+            <a
+              href={COMPANY.contact.emailHref}
+              className="flex items-center justify-center gap-2 text-xs text-[#A3A9AA] hover:text-white transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0" />
+              {COMPANY.contact.email}
+            </a>
+          </div>
         </div>
       </div>
     </div>

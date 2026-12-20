@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, MessageSquare, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { COMPANY } from "@/data/company";
@@ -35,7 +35,7 @@ export function ContactCTA({
                   {description}
                 </p>
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-3">
+                <div className="flex flex-wrap items-center gap-3 pt-3">
                   <Link
                     href="/contact"
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#101316] px-7 h-12 text-sm font-semibold hover:bg-[#ECECE7] transition-colors"
@@ -43,19 +43,25 @@ export function ContactCTA({
                     Send an Enquiry
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <a
-                    href={buildWhatsAppUrl(COMPANY.contact.defaultWhatsAppMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#76A987]/60 bg-[#76A987]/10 text-[#76A987] px-7 h-12 text-sm font-semibold hover:bg-[#76A987] hover:text-[#101316] transition-colors"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    Contact on WhatsApp
-                  </a>
+                  {COMPANY.contact.phones.map((phone) => (
+                    <a
+                      key={phone.whatsappNumber}
+                      href={buildWhatsAppUrl(
+                        COMPANY.contact.defaultWhatsAppMessage,
+                        phone.whatsappNumber
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-[#76A987]/60 bg-[#76A987]/10 text-[#76A987] px-5 h-12 text-sm font-semibold hover:bg-[#76A987] hover:text-[#101316] transition-colors"
+                    >
+                      <MessageSquare className="h-4 w-4 shrink-0" />
+                      WhatsApp: {phone.display}
+                    </a>
+                  ))}
                 </div>
               </div>
 
-              <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-10 space-y-6">
+              <div className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-10 space-y-5">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-[0.15em] text-[#A3A9AA] mb-2">
                     Manufacturer
@@ -73,13 +79,28 @@ export function ContactCTA({
                   <span>{COMPANY.address.full}</span>
                 </div>
 
+                <div className="flex items-start gap-3 text-sm text-[#D4D8D9]">
+                  <Phone className="h-4 w-4 text-[#4B9CCB] shrink-0 mt-1" />
+                  <div className="flex flex-col gap-1.5">
+                    {COMPANY.contact.phones.map((phone) => (
+                      <a
+                        key={phone.whatsappNumber}
+                        href={phone.href}
+                        className="font-semibold text-white hover:text-[#4B9CCB] transition-colors"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="flex items-center gap-3 text-sm text-[#D4D8D9]">
-                  <Phone className="h-4 w-4 text-[#4B9CCB] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#4B9CCB] shrink-0" />
                   <a
-                    href={COMPANY.contact.phoneHref}
-                    className="font-semibold text-white hover:text-[#4B9CCB] transition-colors"
+                    href={COMPANY.contact.emailHref}
+                    className="font-semibold text-white hover:text-[#4B9CCB] transition-colors break-all"
                   >
-                    {COMPANY.contact.phoneDisplay}
+                    {COMPANY.contact.email}
                   </a>
                 </div>
               </div>

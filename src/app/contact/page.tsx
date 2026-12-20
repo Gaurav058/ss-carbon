@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, MapPin, MessageSquare, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactFormWrapper } from "@/components/forms/ContactFormWrapper";
@@ -12,7 +12,7 @@ import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 const CONTACT_TITLE = "Contact & B2B Enquiries";
 const CONTACT_DESCRIPTION =
-  "Contact Shri Shyam Corporation in Jaipur, Rajasthan, India for SS Carbon Recovered Carbon Black enquiries, grade data sheets, and sample discussions. Phone: +91 9829011870.";
+  "Contact Shri Shyam Corporation in Jaipur, Rajasthan, India for SS Carbon Recovered Carbon Black enquiries, grade data sheets, and sample discussions. Phone: +91 9829011870 / +91 96490 76667 | Email: khuntetasr@gmail.com.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: CONTACT_TITLE,
@@ -91,11 +91,31 @@ export default function ContactPage() {
                       <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#A3A9AA]">
                         Phone / Direct Enquiries
                       </div>
+                      <div className="mt-1.5 flex flex-col gap-1.5">
+                        {COMPANY.contact.phones.map((phone) => (
+                          <a
+                            key={phone.whatsappNumber}
+                            href={phone.href}
+                            className="inline-block text-base font-semibold text-white hover:text-[#4B9CCB] transition-colors"
+                          >
+                            {phone.display}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Mail className="h-4 w-4 text-[#4B9CCB] shrink-0 mt-1" />
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#A3A9AA]">
+                        Email Enquiries
+                      </div>
                       <a
-                        href={COMPANY.contact.phoneHref}
-                        className="mt-1 inline-block text-base font-semibold text-white hover:text-[#4B9CCB] transition-colors"
+                        href={COMPANY.contact.emailHref}
+                        className="mt-1 inline-block text-base font-semibold text-white hover:text-[#4B9CCB] transition-colors break-all"
                       >
-                        {COMPANY.contact.phoneDisplay}
+                        {COMPANY.contact.email}
                       </a>
                     </div>
                   </div>
@@ -114,16 +134,22 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <a
-                    href={buildWhatsAppUrl(COMPANY.contact.defaultWhatsAppMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#76A987] text-[#101316] h-12 text-sm font-semibold hover:bg-[#619673] transition-colors"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    Start WhatsApp Enquiry (+91 9829011870)
-                  </a>
+                <div className="pt-4 border-t border-white/10 space-y-2.5">
+                  {COMPANY.contact.phones.map((phone) => (
+                    <a
+                      key={phone.whatsappNumber}
+                      href={buildWhatsAppUrl(
+                        COMPANY.contact.defaultWhatsAppMessage,
+                        phone.whatsappNumber
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#76A987] text-[#101316] h-11 text-sm font-semibold hover:bg-[#619673] transition-colors"
+                    >
+                      <MessageSquare className="h-4 w-4 shrink-0" />
+                      WhatsApp Enquiry ({phone.display})
+                    </a>
+                  ))}
                 </div>
               </div>
 

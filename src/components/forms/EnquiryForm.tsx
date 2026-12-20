@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { AlertCircle, CheckCircle2, MessageSquare, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Mail, MessageSquare, Send } from "lucide-react";
+import { COMPANY } from "@/data/company";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import { APPLICATIONS } from "@/data/applications";
 import { PRODUCTS } from "@/data/products";
@@ -150,7 +151,11 @@ export function EnquiryForm({
     );
 
   if (submitted) {
-    const whatsappHref = buildWhatsAppUrl(buildSummaryMessage());
+    const summaryMessage = buildSummaryMessage();
+    const emailSubject = encodeURIComponent(
+      `SS Carbon Enquiry — ${form.productInterest || "Recovered Carbon Black"}`
+    );
+    const emailBody = encodeURIComponent(summaryMessage);
     return (
       <div
         className={cn(
@@ -174,16 +179,29 @@ export function EnquiryForm({
                 isDark ? "text-[#C7CCCD]" : "text-[#4E5457]"
               )}
             >
-              Your enquiry details have been validated and formatted. As this is
-              a frontend demonstration site without a configured email backend,
-              please send your formatted enquiry directly via WhatsApp or call{" "}
+              Your enquiry details have been validated and formatted. Send your
+              enquiry directly via WhatsApp, email{" "}
               <a
-                href="tel:+919829011870"
+                href={`mailto:${COMPANY.contact.email}?subject=${emailSubject}&body=${emailBody}`}
                 className="font-semibold underline underline-offset-2"
               >
-                +91 9829011870
+                {COMPANY.contact.email}
+              </a>
+              , or call{" "}
+              <a
+                href={COMPANY.contact.phones[0].href}
+                className="font-semibold underline underline-offset-2"
+              >
+                {COMPANY.contact.phones[0].display}
               </a>{" "}
-              to reach Shri Shyam Corporation immediately.
+              /{" "}
+              <a
+                href={COMPANY.contact.phones[1].href}
+                className="font-semibold underline underline-offset-2"
+              >
+                {COMPANY.contact.phones[1].display}
+              </a>
+              .
             </p>
           </div>
         </div>
@@ -196,24 +214,39 @@ export function EnquiryForm({
               : "bg-[#F5F5F1] border-[#DCDCD6] text-[#252A2D]"
           )}
         >
-          {buildSummaryMessage()}
+          {summaryMessage}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
+          {COMPANY.contact.phones.map((phone) => (
+            <a
+              key={phone.whatsappNumber}
+              href={buildWhatsAppUrl(summaryMessage, phone.whatsappNumber)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#76A987] text-[#101316] px-5 h-11 text-sm font-semibold hover:bg-[#5f9672] transition-colors"
+            >
+              <MessageSquare className="h-4 w-4 shrink-0" />
+              WhatsApp: {phone.display}
+            </a>
+          ))}
           <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#76A987] text-[#101316] px-6 h-11 text-sm font-semibold hover:bg-[#5f9672] transition-colors"
+            href={`mailto:${COMPANY.contact.email}?subject=${emailSubject}&body=${emailBody}`}
+            className={cn(
+              "inline-flex items-center justify-center gap-2 rounded-full border px-5 h-11 text-sm font-semibold transition-colors",
+              isDark
+                ? "border-white/25 text-white hover:bg-white/10"
+                : "border-[#101316]/25 text-[#101316] hover:bg-[#101316]/5"
+            )}
           >
-            <MessageSquare className="h-4 w-4" />
-            Send Enquiry via WhatsApp
+            <Mail className="h-4 w-4 shrink-0" />
+            Send via Email
           </a>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
             className={cn(
-              "inline-flex items-center justify-center rounded-full border px-5 h-11 text-xs font-semibold transition-colors",
+              "inline-flex items-center justify-center rounded-full border px-5 h-11 text-xs font-semibold transition-colors cursor-pointer",
               isDark
                 ? "border-white/25 text-white hover:bg-white/10"
                 : "border-[#101316]/25 text-[#101316] hover:bg-[#101316]/5"
@@ -443,7 +476,7 @@ export function EnquiryForm({
       </div>
 
       {/* Submit & WhatsApp */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
+      <div className="flex flex-wrap items-center gap-3 pt-2">
         <button
           type="submit"
           className={cn(
@@ -457,24 +490,28 @@ export function EnquiryForm({
           Prepare Enquiry &amp; Review
         </button>
 
-        <a
-          href={buildWhatsAppUrl(
-            form.fullName || form.companyName || form.productInterest
-              ? buildSummaryMessage()
-              : "Hello Shri Shyam Corporation, I would like to enquire about SS Carbon Recovered Carbon Black."
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-full border px-6 h-12 text-sm font-semibold transition-colors",
-            isDark
-              ? "border-[#76A987]/60 text-[#76A987] hover:bg-[#76A987] hover:text-[#101316]"
-              : "border-[#4E7D5E] text-[#4E7D5E] hover:bg-[#4E7D5E] hover:text-white"
-          )}
-        >
-          <MessageSquare className="h-4 w-4" />
-          Direct WhatsApp Enquiry
-        </a>
+        {COMPANY.contact.phones.map((phone) => (
+          <a
+            key={phone.whatsappNumber}
+            href={buildWhatsAppUrl(
+              form.fullName || form.companyName || form.productInterest
+                ? buildSummaryMessage()
+                : COMPANY.contact.defaultWhatsAppMessage,
+              phone.whatsappNumber
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "inline-flex items-center justify-center gap-2 rounded-full border px-5 h-12 text-sm font-semibold transition-colors",
+              isDark
+                ? "border-[#76A987]/60 text-[#76A987] hover:bg-[#76A987] hover:text-[#101316]"
+                : "border-[#4E7D5E] text-[#4E7D5E] hover:bg-[#4E7D5E] hover:text-white"
+            )}
+          >
+            <MessageSquare className="h-4 w-4 shrink-0" />
+            WhatsApp: {phone.display}
+          </a>
+        ))}
       </div>
 
       <p
@@ -483,9 +520,15 @@ export function EnquiryForm({
           isDark ? "text-[#A3A9AA]" : "text-[#646B6E]"
         )}
       >
-        Demo note: Form validates locally and prepares a direct WhatsApp handoff
-        to Shri Shyam Corporation ({`+91 9829011870`}). No fabricated server
-        submission is performed.
+        Direct WhatsApp handoff to Shri Shyam Corporation (+91 9829011870 / +91
+        96490 76667) or email{" "}
+        <a
+          href={COMPANY.contact.emailHref}
+          className="underline underline-offset-2 font-medium"
+        >
+          {COMPANY.contact.email}
+        </a>
+        .
       </p>
     </form>
   );

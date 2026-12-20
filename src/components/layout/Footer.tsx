@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin, MessageSquare, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "@/components/ui/Container";
 import { COMPANY } from "@/data/company";
@@ -96,13 +96,27 @@ export function Footer() {
                 <MapPin className="h-4 w-4 text-[#4B9CCB] shrink-0 mt-1" />
                 <p className="leading-relaxed">{COMPANY.address.full}</p>
               </div>
+              <div className="flex items-start gap-3">
+                <Phone className="h-4 w-4 text-[#4B9CCB] shrink-0 mt-1" />
+                <div className="flex flex-col gap-1.5">
+                  {COMPANY.contact.phones.map((phone) => (
+                    <a
+                      key={phone.whatsappNumber}
+                      href={phone.href}
+                      className="hover:text-white transition-colors font-medium"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
+              </div>
               <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-[#4B9CCB] shrink-0" />
+                <Mail className="h-4 w-4 text-[#4B9CCB] shrink-0" />
                 <a
-                  href={COMPANY.contact.phoneHref}
-                  className="hover:text-white transition-colors font-medium"
+                  href={COMPANY.contact.emailHref}
+                  className="hover:text-white transition-colors font-medium break-all"
                 >
-                  {COMPANY.contact.phoneDisplay}
+                  {COMPANY.contact.email}
                 </a>
               </div>
             </div>
@@ -115,15 +129,21 @@ export function Footer() {
                 Send Business Enquiry
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <a
-                href={buildWhatsAppUrl(COMPANY.contact.defaultWhatsAppMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#76A987]/50 text-[#76A987] h-10 px-5 text-xs font-medium hover:bg-[#76A987]/10 transition-colors"
-              >
-                <MessageSquare className="h-3.5 w-3.5" />
-                Contact on WhatsApp
-              </a>
+              {COMPANY.contact.phones.map((phone) => (
+                <a
+                  key={phone.whatsappNumber}
+                  href={buildWhatsAppUrl(
+                    COMPANY.contact.defaultWhatsAppMessage,
+                    phone.whatsappNumber
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#76A987]/50 text-[#76A987] h-10 px-4 text-xs font-medium hover:bg-[#76A987]/10 transition-colors"
+                >
+                  <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                  WhatsApp: {phone.display}
+                </a>
+              ))}
             </div>
           </div>
         </div>

@@ -15,7 +15,10 @@ export function cn(...inputs: ClassValue[]): string {
   return inputs.flatMap(flattenClasses).filter(Boolean).join(" ");
 }
 
-export function buildWhatsAppUrl(message: string): string {
+export function buildWhatsAppUrl(
+  message: string,
+  whatsappNumber = "919829011870"
+): string {
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/919829011870?text=${encoded}`;
+  return `https://wa.me/${whatsappNumber}?text=${encoded}`;
 }

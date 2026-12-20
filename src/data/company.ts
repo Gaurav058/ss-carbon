@@ -26,6 +26,20 @@ export const COMPANY = {
     phoneDisplay: "+91 9829011870",
     phoneHref: "tel:+919829011870",
     whatsappNumber: "919829011870",
+    email: "khuntetasr@gmail.com",
+    emailHref: "mailto:khuntetasr@gmail.com",
+    phones: [
+      {
+        display: "+91 9829011870",
+        href: "tel:+919829011870",
+        whatsappNumber: "919829011870",
+      },
+      {
+        display: "+91 96490 76667",
+        href: "tel:+919649076667",
+        whatsappNumber: "919649076667",
+      },
+    ],
     defaultWhatsAppMessage:
       "Hello Shri Shyam Corporation, I would like to enquire about SS Carbon Recovered Carbon Black grades.",
   },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/layout/PageHero";
@@ -115,11 +115,22 @@ export default function AboutPage() {
                   <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646B6E]">
                     Direct Contact
                   </div>
-                  <div className="mt-1 font-display text-base font-bold text-[#101316]">
-                    {COMPANY.contact.phoneDisplay}
-                  </div>
-                  <div className="mt-0.5 text-xs text-[#646B6E]">
-                    Jaipur, Rajasthan, India
+                  <div className="mt-1.5 flex flex-col gap-1 font-display text-sm font-bold text-[#101316]">
+                    {COMPANY.contact.phones.map((phone) => (
+                      <a
+                        key={phone.whatsappNumber}
+                        href={phone.href}
+                        className="hover:text-[#347CA6] transition-colors"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                    <a
+                      href={COMPANY.contact.emailHref}
+                      className="text-xs font-semibold text-[#347CA6] hover:underline break-all pt-0.5"
+                    >
+                      {COMPANY.contact.email}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -259,13 +270,27 @@ export default function AboutPage() {
                   <MapPin className="h-4 w-4 text-[#347CA6] shrink-0 mt-1" />
                   <span>{COMPANY.address.full}</span>
                 </div>
+                <div className="flex items-start gap-3 text-sm text-[#252A2D]">
+                  <Phone className="h-4 w-4 text-[#347CA6] shrink-0 mt-1" />
+                  <div className="flex flex-col gap-1">
+                    {COMPANY.contact.phones.map((phone) => (
+                      <a
+                        key={phone.whatsappNumber}
+                        href={phone.href}
+                        className="font-semibold hover:text-[#347CA6]"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
+                </div>
                 <div className="flex items-center gap-3 text-sm text-[#252A2D]">
-                  <Phone className="h-4 w-4 text-[#347CA6] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#347CA6] shrink-0" />
                   <a
-                    href={COMPANY.contact.phoneHref}
-                    className="font-semibold hover:text-[#347CA6]"
+                    href={COMPANY.contact.emailHref}
+                    className="font-semibold hover:text-[#347CA6] break-all"
                   >
-                    {COMPANY.contact.phoneDisplay}
+                    {COMPANY.contact.email}
                   </a>
                 </div>
               </div>

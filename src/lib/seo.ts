@@ -103,7 +103,8 @@ export function buildOrganizationSchema() {
     },
     image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     description: COMPANY.businessSummary,
-    telephone: COMPANY.contact.phoneDisplay,
+    telephone: COMPANY.contact.phones.map((phone) => phone.display),
+    email: COMPANY.contact.email,
     address: {
       "@type": "PostalAddress",
       streetAddress: COMPANY.address.line1,
