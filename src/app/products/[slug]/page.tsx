@@ -13,6 +13,8 @@ import {
 import { Container } from "@/components/ui/Container";
 import { ProductCard } from "@/components/products/ProductCard";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 import { COMPANY } from "@/data/company";
 import {
   getProductBySlug,
@@ -37,10 +39,20 @@ export async function generateMetadata({
     return { title: "Product Not Found" };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${product.name} | Recovered Carbon Black`,
     description: `${product.name} — Recovered Carbon Black (rCB) Grade ${product.grade} in ${product.form} form manufactured in India by Shri Shyam Corporation.`,
-  };
+    path: `/products/${product.slug}`,
+    image: product.image,
+    imageAlt: product.imageAlt,
+    keywords: [
+      product.name,
+      `Grade ${product.grade} Recovered Carbon Black`,
+      `Recovered Carbon Black ${product.form}`,
+      "Tyre Manufacturing",
+      "Plastic Masterbatch",
+    ],
+  });
 }
 
 export default async function ProductDetailPage({
@@ -65,6 +77,19 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: product.name,
+          description: product.summary,
+          path: `/products/${product.slug}`,
+          type: "ItemPage",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: product.name, path: `/products/${product.slug}` },
+          ],
+        })}
+      />
       {/* Product-Specific Hero */}
       <section className="relative bg-[#101316] text-white pt-32 pb-16 lg:pt-36 lg:pb-24 border-b border-white/10">
         <div className="absolute inset-0 bg-carbon-grid opacity-30 pointer-events-none" />

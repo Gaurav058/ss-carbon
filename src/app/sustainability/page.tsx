@@ -8,11 +8,26 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { COMPANY } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "Sustainability & Material Recovery",
-  description:
-    "How Recovered Carbon Black (rCB) from Shri Shyam Corporation supports material recovery, circular resource utilization, and industrial reuse in India.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const SUSTAINABILITY_TITLE = "Sustainability & Material Recovery";
+const SUSTAINABILITY_DESCRIPTION =
+  "How Recovered Carbon Black (rCB) from Shri Shyam Corporation supports material recovery, circular resource utilization, and industrial reuse in India.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: SUSTAINABILITY_TITLE,
+  description: SUSTAINABILITY_DESCRIPTION,
+  path: "/sustainability",
+  image: "/assets/industrial/sustainability-recovery.jpg",
+  imageAlt: "Circular material recovery and sustainable industrial use of Recovered Carbon Black",
+  keywords: [
+    "Circular Material Economy",
+    "Recovered Carbon Black Sustainability",
+    "Material Recovery India",
+    "Industrial Resource Efficiency",
+  ],
+});
 
 const SUSTAINABILITY_PILLARS = [
   {
@@ -44,6 +59,17 @@ const SUSTAINABILITY_PILLARS = [
 export default function SustainabilityPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${SUSTAINABILITY_TITLE} | SS Carbon`,
+          description: SUSTAINABILITY_DESCRIPTION,
+          path: "/sustainability",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Sustainability", path: "/sustainability" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="Sustainability & Circularity"
         title="Giving Recovered Materials a New Industrial Purpose."

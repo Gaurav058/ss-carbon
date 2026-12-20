@@ -9,15 +9,41 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { QUALITY_CATEGORIES, QUALITY_DISCLAIMER } from "@/data/quality";
 import { COMPANY } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "Quality & Material Understanding",
-  description:
-    "Explore Recovered Carbon Black evaluation parameters—composition, particle and bulk properties, and bead characteristics—and request SS Carbon grade data sheets.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const QUALITY_TITLE = "Quality & Material Understanding";
+const QUALITY_DESCRIPTION =
+  "Explore Recovered Carbon Black evaluation parameters—composition, particle and bulk properties, and bead characteristics—and request SS Carbon grade data sheets.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: QUALITY_TITLE,
+  description: QUALITY_DESCRIPTION,
+  path: "/quality",
+  image: "/assets/industrial/quality-lab.jpg",
+  imageAlt: "SS Carbon laboratory quality testing for Recovered Carbon Black",
+  keywords: [
+    "Recovered Carbon Black Testing",
+    "rCB Quality Parameters",
+    "Carbon Black Ash Moisture pH Testing",
+    "SS Carbon Grade Data Sheet",
+  ],
+});
 
 export default function QualityPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${QUALITY_TITLE} | SS Carbon`,
+          description: QUALITY_DESCRIPTION,
+          path: "/quality",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Quality", path: "/quality" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="Quality & Testing Scope"
         title="Quality and Material Understanding."

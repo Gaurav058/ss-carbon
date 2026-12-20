@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { COMPANY } from "@/data/company";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -19,38 +25,44 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#101316",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sscarbon.vercel.app"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "SS Carbon | Recovered Carbon Black Manufacturer — Shri Shyam Corporation",
+    default: "SS Carbon | Recovered Carbon Black Manufacturer in India",
     template: "%s | SS Carbon — Shri Shyam Corporation",
   },
   description:
-    "Shri Shyam Corporation manufactures Recovered Carbon Black (rCB) under the SS Carbon brand in Jaipur, India. Available in PI and TR grades across Powder and Beads forms.",
+    "SS Carbon (Shri Shyam Corporation) manufactures recovered carbon black (rCB) in powder and bead forms for tyre, rubber, plastic, paint, ink and industrial applications.",
   keywords: [
     "Recovered Carbon Black",
     "rCB",
     "SS Carbon",
     "Shri Shyam Corporation",
+    "Carbon Black Powder",
+    "Carbon Black Beads",
     "SS Carbon PI Powder",
     "SS Carbon PI Beads",
     "SS Carbon TR Powder",
     "SS Carbon TR Beads",
-    "Recovered Carbon Black India",
-    "Jaipur rCB Manufacturer",
+    "Tyre Manufacturing rCB",
+    "Plastic Masterbatch Carbon Black",
+    "Industrial Rubber Applications",
+    "Recovered Carbon Black Manufacturer India",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "SS Carbon — Shri Shyam Corporation",
-    title: "SS Carbon | Recovered Carbon Black — Shri Shyam Corporation",
+    title: "SS Carbon | Recovered Carbon Black Manufacturer in India",
     description:
-      "Manufacturing Recovered Carbon Black (rCB) in India across PI and TR grades in Powder and Beads forms for industrial B2B applications.",
+      "SS Carbon (Shri Shyam Corporation) manufactures recovered carbon black in powder and bead forms for tyre, rubber, plastic, paint, ink and industrial applications.",
     images: [
       {
-        url: "/assets/industrial/hero-rcb-lab.jpeg",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 800,
         alt: "SS Carbon Recovered Carbon Black — Shri Shyam Corporation",
@@ -59,33 +71,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SS Carbon | Recovered Carbon Black — Shri Shyam Corporation",
+    title: "SS Carbon | Recovered Carbon Black Manufacturer in India",
     description:
       "Recovered Carbon Black (rCB) in PI & TR grades, Powder & Beads forms. Manufactured in India by Shri Shyam Corporation.",
-    images: ["/assets/industrial/hero-rcb-lab.jpeg"],
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
     follow: true,
-  },
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: COMPANY.legalName,
-  brand: {
-    "@type": "Brand",
-    name: COMPANY.brandName,
-  },
-  description: COMPANY.businessSummary,
-  telephone: COMPANY.contact.phoneDisplay,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: COMPANY.address.line1,
-    addressLocality: COMPANY.address.city,
-    addressRegion: COMPANY.address.state,
-    addressCountry: "IN",
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -100,12 +100,7 @@ export default function RootLayout({
       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F5F5F1] text-[#101316]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

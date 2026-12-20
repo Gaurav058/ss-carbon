@@ -10,15 +10,41 @@ import { COMPANY } from "@/data/company";
 import { PRODUCTS } from "@/data/products";
 import { APPLICATIONS } from "@/data/applications";
 
-export const metadata: Metadata = {
-  title: "About Shri Shyam Corporation",
-  description:
-    "Shri Shyam Corporation manufactures Recovered Carbon Black (rCB) in India under the SS Carbon brand from RIICO Industrial Area, Jaipur, Rajasthan.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const ABOUT_TITLE = "About Shri Shyam Corporation";
+const ABOUT_DESCRIPTION =
+  "Shri Shyam Corporation manufactures Recovered Carbon Black (rCB) in India under the SS Carbon brand from RIICO Industrial Area, Jaipur, Rajasthan.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  path: "/about",
+  image: "/assets/industrial/manufacturing-facility.jpg",
+  imageAlt: "Industrial Recovered Carbon Black manufacturing facility — Shri Shyam Corporation",
+  keywords: [
+    "Shri Shyam Corporation Jaipur",
+    "RIICO Industrial Area Manufacturer",
+    "Recovered Carbon Black Manufacturer India",
+  ],
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${ABOUT_TITLE} | SS Carbon`,
+          description: ABOUT_DESCRIPTION,
+          path: "/about",
+          type: "AboutPage",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "About Us", path: "/about" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="About Shri Shyam Corporation"
         title="Building Industrial Material Solutions Through Recovered Carbon Black."

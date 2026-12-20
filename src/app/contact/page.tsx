@@ -7,15 +7,40 @@ import { ContactFormWrapper } from "@/components/forms/ContactFormWrapper";
 import { COMPANY } from "@/data/company";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Contact & B2B Enquiries",
-  description:
-    "Contact Shri Shyam Corporation in Jaipur, Rajasthan, India for SS Carbon Recovered Carbon Black enquiries, grade data sheets, and sample discussions. Phone: +91 9829011870.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const CONTACT_TITLE = "Contact & B2B Enquiries";
+const CONTACT_DESCRIPTION =
+  "Contact Shri Shyam Corporation in Jaipur, Rajasthan, India for SS Carbon Recovered Carbon Black enquiries, grade data sheets, and sample discussions. Phone: +91 9829011870.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: CONTACT_TITLE,
+  description: CONTACT_DESCRIPTION,
+  path: "/contact",
+  keywords: [
+    "SS Carbon Contact",
+    "Shri Shyam Corporation Jaipur",
+    "Buy Recovered Carbon Black India",
+    "Request rCB Sample",
+  ],
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${CONTACT_TITLE} | SS Carbon`,
+          description: CONTACT_DESCRIPTION,
+          path: "/contact",
+          type: "ContactPage",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="Business & Technical Enquiries"
         title="Connect with Shri Shyam Corporation."

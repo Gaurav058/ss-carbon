@@ -35,4 +35,4 @@ npm run start
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical base URL used for Open Graph metadata, `sitemap.xml`, and `robots.txt` | `https://sscarbon.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL used for Open Graph metadata, `sitemap.xml`, and `robots.txt` | `https://sscarbon.co` |

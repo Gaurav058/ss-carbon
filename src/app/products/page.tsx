@@ -4,15 +4,43 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ProductCatalogueClient } from "@/components/products/ProductCatalogueClient";
 import { ContactCTA } from "@/components/home/ContactCTA";
 
-export const metadata: Metadata = {
-  title: "Products — Recovered Carbon Black Grades",
-  description:
-    "Explore all four SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: PI Powder, PI Beads, TR Powder, and TR Beads.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const PRODUCTS_TITLE = "Products — Recovered Carbon Black Grades";
+const PRODUCTS_DESCRIPTION =
+  "Explore all four SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: PI Powder, PI Beads, TR Powder, and TR Beads.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: PRODUCTS_TITLE,
+  description: PRODUCTS_DESCRIPTION,
+  path: "/products",
+  image: "/assets/products/pi-powder.jpg",
+  imageAlt: "SS Carbon Recovered Carbon Black Powder and Beads Grades",
+  keywords: [
+    "SS Carbon PI Powder",
+    "SS Carbon PI Beads",
+    "SS Carbon TR Powder",
+    "SS Carbon TR Beads",
+    "Recovered Carbon Black Grades",
+  ],
+});
 
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${PRODUCTS_TITLE} | SS Carbon`,
+          description: PRODUCTS_DESCRIPTION,
+          path: "/products",
+          type: "CollectionPage",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="SS Carbon Product Catalogue"
         title="Recovered Carbon Black. Multiple Grades. Multiple Forms."

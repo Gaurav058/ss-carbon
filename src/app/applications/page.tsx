@@ -8,15 +8,42 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { APPLICATIONS } from "@/data/applications";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Industrial Applications",
-  description:
-    "Target industrial B2B sectors for SS Carbon Recovered Carbon Black: Tyre Manufacturing, Conveyor Belts, Paints & Coatings, Printing Inks, and Plastic Masterbatch.",
-};
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
+
+const APPLICATIONS_TITLE = "Industrial Applications";
+const APPLICATIONS_DESCRIPTION =
+  "Target industrial B2B sectors for SS Carbon Recovered Carbon Black: Tyre Manufacturing, Conveyor Belts, Paints & Coatings, Printing Inks, and Plastic Masterbatch.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: APPLICATIONS_TITLE,
+  description: APPLICATIONS_DESCRIPTION,
+  path: "/applications",
+  image: "/assets/applications/tyre-manufacturing.jpg",
+  imageAlt: "Recovered Carbon Black industrial applications including tyre manufacturing and rubber compounding",
+  keywords: [
+    "Tyre Manufacturing Carbon Black",
+    "Conveyor Belt Rubber Compounding",
+    "Paints and Coatings Pigment",
+    "Printing Inks Carbon Black",
+    "Plastic Masterbatch Carbon Black",
+  ],
+});
 
 export default function ApplicationsPage() {
   return (
     <>
+      <JsonLd
+        data={buildWebPageSchema({
+          name: `${APPLICATIONS_TITLE} | SS Carbon`,
+          description: APPLICATIONS_DESCRIPTION,
+          path: "/applications",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Applications", path: "/applications" },
+          ],
+        })}
+      />
       <PageHero
         eyebrow="Industrial B2B Sectors"
         title="Materials for Diverse Industrial Applications."
