@@ -286,10 +286,6 @@ export default async function ProductDetailPage({
                   <div>
                     <strong className="text-white">Origin:</strong> India
                   </div>
-                  <div>
-                    <strong className="text-white">Packaging Note:</strong>{" "}
-                    {product.packagingNote}
-                  </div>
                 </div>
               </div>
             </div>

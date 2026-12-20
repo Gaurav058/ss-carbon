@@ -42,10 +42,10 @@ export function CompanyIntro() {
               </div>
               <div className="bg-white p-5">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#646B6E]">
-                  Confirmed Packaging
+                  Product Range
                 </div>
                 <div className="mt-1.5 text-sm font-semibold text-[#101316]">
-                  20 KG Industrial Bag (Grade PI Powder Reference)
+                  Grades PI &amp; TR (Powder &amp; Beads)
                 </div>
               </div>
               <div className="bg-white p-5">

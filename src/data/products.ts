@@ -12,7 +12,6 @@ export interface ProductVariant {
   imageAlt: string;
   isIllustrativeVisual: boolean;
   visualNotice: string;
-  packagingNote: string;
   summary: string;
   overview: string;
   characteristics: string[];
@@ -35,8 +34,6 @@ export const PRODUCTS: ProductVariant[] = [
     isIllustrativeVisual: false,
     visualNotice:
       "Based on authentic SS Carbon recovered carbon black powder reference.",
-    packagingNote:
-      "Supplied in 20 KG black industrial packaging marked SS Carbon Grade PI (Powder), Made in India.",
     summary:
       "Recovered Carbon Black Grade PI supplied in fine Powder form for industrial compounding, dispersion, and bulk raw material requirements.",
     overview:
@@ -45,7 +42,6 @@ export const PRODUCTS: ProductVariant[] = [
       "Grade identification: PI",
       "Physical form: Powder",
       "Country of origin: India",
-      "Standard packaging reference: 20 KG bag (Grade PI Powder)",
       "Technical specifications available on request",
     ],
     testingFocus: [
@@ -76,8 +72,6 @@ export const PRODUCTS: ProductVariant[] = [
     isIllustrativeVisual: true,
     visualNotice:
       "Illustrative bead visual — representative representation until actual PI bead photography is supplied.",
-    packagingNote:
-      "Packaging format and net weight options confirmed upon bulk order enquiry.",
     summary:
       "Recovered Carbon Black Grade PI processed in Beads form to support cleaner material handling, automated dosing, and bulk industrial feeding.",
     overview:
@@ -117,8 +111,6 @@ export const PRODUCTS: ProductVariant[] = [
     isIllustrativeVisual: false,
     visualNotice:
       "Based on authentic SS Carbon recovered carbon black powder reference.",
-    packagingNote:
-      "Packaging specifications and grade data sheet provided directly upon technical enquiry.",
     summary:
       "Recovered Carbon Black Grade TR supplied in Powder form for industrial formulation trials, pigmentation, and elastomer processing enquiries.",
     overview:
@@ -158,8 +150,6 @@ export const PRODUCTS: ProductVariant[] = [
     isIllustrativeVisual: true,
     visualNotice:
       "Illustrative bead visual — representative representation until actual TR bead photography is supplied.",
-    packagingNote:
-      "Packaging details, sample dispatch, and grade sheet available on request.",
     summary:
       "Recovered Carbon Black Grade TR offered in Beads form for streamlined bulk handling, compounding, and automated industrial feeding.",
     overview:

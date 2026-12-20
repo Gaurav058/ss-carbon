@@ -7,14 +7,6 @@ export const COMPANY = {
   productCategory: "Recovered Carbon Black (rCB)",
   origin: "India",
   certificationNote: "ISO 9001:2015 Certified Company (as stated on product packaging)",
-  packagingReference: {
-    brand: "SS Carbon",
-    gradeShown: "PI",
-    netWeight: "20 KG",
-    formShown: "Powder",
-    origin: "Made in India",
-    image: "/assets/branding/original-ss-carbon-packaging.jpeg",
-  },
   address: {
     line1: "G-322, Manda II, RIICO Industrial Area",
     city: "Jaipur",
