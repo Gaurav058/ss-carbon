@@ -10,17 +10,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "www.sscarbon.co",
-          },
-        ],
-        destination: "https://sscarbon.co/:path*",
-        permanent: true,
-      },
-      {
         source: "/products/p1-powder",
         destination: "/products/pi-powder",
         permanent: true,
