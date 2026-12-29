@@ -158,14 +158,15 @@ export default function AboutPage() {
             <div className="lg:col-span-7 space-y-6">
               <SectionHeading
                 eyebrow="Product & Grade Structure"
-                title="Two Distinct Grades Across Powder and Beads Forms."
+                title="Three Distinct Grades Across Powder and Beads Forms."
                 tone="light"
                 accent="blue"
               />
               <p className="text-base leading-[1.7] text-[#4E5457]">
-                Shri Shyam Corporation supplies four individual SS Carbon
-                variants so industrial procurement teams can specify both grade
-                designation and physical form according to their process line.
+                Shri Shyam Corporation supplies six individual SS Carbon
+                variants across PI, TR, and CO (Coated) grades so industrial
+                procurement teams can specify both grade designation and
+                physical form according to their process line.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -180,7 +181,7 @@ export default function AboutPage() {
                         {product.name}
                       </div>
                       <div className="text-xs text-[#646B6E]">
-                        Grade {product.grade} • {product.form}
+                        Grade {product.gradeLabel} • {product.form}
                       </div>
                     </div>
                     <ArrowRight className="h-4 w-4 text-[#347CA6]" />

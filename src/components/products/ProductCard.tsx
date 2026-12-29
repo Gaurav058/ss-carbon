@@ -39,7 +39,7 @@ export function ProductCard({
           {/* Grade & Form Overlay Tags */}
           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-sm bg-[#101316]/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-              Grade {product.grade}
+              Grade {product.gradeLabel}
             </span>
             <span
               className={cn(

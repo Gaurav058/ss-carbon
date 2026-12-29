@@ -1,4 +1,4 @@
-export type ProductGrade = "PI" | "TR";
+export type ProductGrade = "PI" | "TR" | "CO";
 export type ProductForm = "Powder" | "Beads";
 
 export interface ProductVariant {
@@ -7,6 +7,7 @@ export interface ProductVariant {
   name: string;
   shortName: string;
   grade: ProductGrade;
+  gradeLabel: string;
   form: ProductForm;
   image: string;
   imageAlt: string;
@@ -27,6 +28,7 @@ export const PRODUCTS: ProductVariant[] = [
     name: "SS Carbon – PI Powder",
     shortName: "PI Powder",
     grade: "PI",
+    gradeLabel: "PI",
     form: "Powder",
     image: "/assets/products/pi-powder.jpg",
     imageAlt:
@@ -65,6 +67,7 @@ export const PRODUCTS: ProductVariant[] = [
     name: "SS Carbon – PI Beads",
     shortName: "PI Beads",
     grade: "PI",
+    gradeLabel: "PI",
     form: "Beads",
     image: "/assets/products/pi-beads.jpg",
     imageAlt:
@@ -104,6 +107,7 @@ export const PRODUCTS: ProductVariant[] = [
     name: "SS Carbon – TR Powder",
     shortName: "TR Powder",
     grade: "TR",
+    gradeLabel: "TR",
     form: "Powder",
     image: "/assets/products/tr-powder.jpg",
     imageAlt:
@@ -143,6 +147,7 @@ export const PRODUCTS: ProductVariant[] = [
     name: "SS Carbon – TR Beads",
     shortName: "TR Beads",
     grade: "TR",
+    gradeLabel: "TR",
     form: "Beads",
     image: "/assets/products/tr-beads.jpg",
     imageAlt:
@@ -176,12 +181,85 @@ export const PRODUCTS: ProductVariant[] = [
     ],
     specAvailability: "Technical specifications available on request.",
   },
+  {
+    slug: "co-powder",
+    id: "ss-carbon-co-powder",
+    name: "SS Carbon – CO Powder",
+    shortName: "CO Powder",
+    grade: "CO",
+    gradeLabel: "CO (Coated)",
+    form: "Powder",
+    image: "/assets/products/co-powder.jpg",
+    imageAlt:
+      "Representative visual of SS Carbon CO Powder — Coated Recovered Carbon Black in Powder form",
+    isIllustrativeVisual: false,
+    visualNotice:
+      "Representative recovered carbon black powder visual — grade-specific CO (Coated) imagery and details available on request.",
+    summary:
+      "Recovered Carbon Black Grade CO (Coated) supplied in Powder form by Shri Shyam Corporation. Product-specific technical details are provided directly on enquiry.",
+    overview:
+      "SS Carbon – CO Powder is the CO (Coated) Recovered Carbon Black grade supplied in Powder form by Shri Shyam Corporation in India. Grade-specific technical parameters, application guidance, and sample availability for CO Powder are shared directly upon technical enquiry until verified specifications are published.",
+    characteristics: [
+      "Grade identification: CO (Coated)",
+      "Physical form: Powder",
+      "Country of origin: India",
+      "Technical specifications available on request",
+    ],
+    testingFocus: [],
+    potentialApplications: [],
+    specAvailability: "Technical specifications available on request.",
+  },
+  {
+    slug: "co-beads",
+    id: "ss-carbon-co-beads",
+    name: "SS Carbon – CO Beads",
+    shortName: "CO Beads",
+    grade: "CO",
+    gradeLabel: "CO (Coated)",
+    form: "Beads",
+    image: "/assets/products/co-beads.jpg",
+    imageAlt:
+      "Illustrative visual of SS Carbon CO Beads — Coated Recovered Carbon Black in Beads form",
+    isIllustrativeVisual: true,
+    visualNotice:
+      "Illustrative bead visual — representative representation until actual CO (Coated) bead photography is supplied.",
+    summary:
+      "Recovered Carbon Black Grade CO (Coated) supplied in Beads form by Shri Shyam Corporation. Product-specific technical details are provided directly on enquiry.",
+    overview:
+      "SS Carbon – CO Beads is the CO (Coated) Recovered Carbon Black grade supplied in Beads form by Shri Shyam Corporation in India. Grade-specific technical parameters, handling characteristics, and trial availability for CO Beads are confirmed directly with our technical team upon request.",
+    characteristics: [
+      "Grade identification: CO (Coated)",
+      "Physical form: Beads",
+      "Country of origin: India",
+      "Technical specifications available on request",
+    ],
+    testingFocus: [],
+    potentialApplications: [],
+    specAvailability: "Technical specifications available on request.",
+  },
 ];
 
 export function getProductBySlug(slug: string): ProductVariant | undefined {
   return PRODUCTS.find((product) => product.slug === slug);
 }
 
+/**
+ * Returns 3 related products covering the sibling form of the current grade
+ * plus one variant from each of the other two grades so users can navigate
+ * seamlessly across PI, TR, and CO (Coated).
+ */
 export function getRelatedProducts(slug: string): ProductVariant[] {
-  return PRODUCTS.filter((product) => product.slug !== slug);
+  const current = getProductBySlug(slug);
+  if (!current) return PRODUCTS.slice(0, 3);
+
+  const sameGradeSibling = PRODUCTS.find(
+    (p) => p.grade === current.grade && p.slug !== current.slug
+  );
+  const otherGradesMatchingForm = PRODUCTS.filter(
+    (p) => p.grade !== current.grade && p.form === current.form
+  );
+
+  return [sameGradeSibling, ...otherGradesMatchingForm].filter(
+    (p): p is ProductVariant => Boolean(p)
+  );
 }

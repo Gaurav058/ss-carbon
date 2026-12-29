@@ -45,7 +45,7 @@ export function CompanyIntro() {
                   Product Range
                 </div>
                 <div className="mt-1.5 text-sm font-semibold text-[#101316]">
-                  Grades PI &amp; TR (Powder &amp; Beads)
+                  Grades PI, TR &amp; CO (Coated) (Powder &amp; Beads)
                 </div>
               </div>
               <div className="bg-white p-5">

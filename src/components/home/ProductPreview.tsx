@@ -14,7 +14,7 @@ export function ProductPreview() {
           <SectionHeading
             eyebrow="Our Grades"
             title="Explore Our Recovered Carbon Black Grades."
-            description="Four individual product variants across PI and TR grades in Powder and Beads forms, manufactured for industrial procurement and technical evaluation."
+            description="Six individual product variants across PI, TR, and CO (Coated) grades in Powder and Beads forms, manufactured for industrial procurement and technical evaluation."
             tone="light"
             accent="blue"
             className="max-w-2xl"
@@ -31,7 +31,7 @@ export function ProductPreview() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {PRODUCTS.map((product, index) => (
             <Reveal key={product.slug} delay={index * 0.06} className="flex">
               <ProductCard product={product} className="w-full" />

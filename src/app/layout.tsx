@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     "SS Carbon PI Beads",
     "SS Carbon TR Powder",
     "SS Carbon TR Beads",
+    "SS Carbon CO Powder",
+    "SS Carbon CO Beads",
+    "SS Carbon CO (Coated)",
     "Tyre Manufacturing rCB",
     "Plastic Masterbatch Carbon Black",
     "Industrial Rubber Applications",
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SS Carbon | Recovered Carbon Black Manufacturer in India",
     description:
-      "Recovered Carbon Black (rCB) in PI & TR grades, Powder & Beads forms. Manufactured in India by Shri Shyam Corporation.",
+      "Recovered Carbon Black (rCB) in PI, TR & CO (Coated) grades, Powder & Beads forms. Manufactured in India by Shri Shyam Corporation.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

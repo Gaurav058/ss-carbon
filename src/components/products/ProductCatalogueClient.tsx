@@ -5,7 +5,7 @@ import { PRODUCTS, ProductVariant } from "@/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 import { cn } from "@/lib/utils";
 
-type FilterKey = "ALL" | "PI" | "TR" | "Powder" | "Beads";
+type FilterKey = "ALL" | "PI" | "TR" | "CO" | "Powder" | "Beads";
 
 const FILTERS: { key: FilterKey; label: string; count: number }[] = [
   { key: "ALL", label: "All Products", count: PRODUCTS.length },
@@ -18,6 +18,11 @@ const FILTERS: { key: FilterKey; label: string; count: number }[] = [
     key: "TR",
     label: "TR",
     count: PRODUCTS.filter((p) => p.grade === "TR").length,
+  },
+  {
+    key: "CO",
+    label: "CO (Coated)",
+    count: PRODUCTS.filter((p) => p.grade === "CO").length,
   },
   {
     key: "Powder",
@@ -40,6 +45,8 @@ export function ProductCatalogueClient() {
         return PRODUCTS.filter((p) => p.grade === "PI");
       case "TR":
         return PRODUCTS.filter((p) => p.grade === "TR");
+      case "CO":
+        return PRODUCTS.filter((p) => p.grade === "CO");
       case "Powder":
         return PRODUCTS.filter((p) => p.form === "Powder");
       case "Beads":
@@ -97,7 +104,7 @@ export function ProductCatalogueClient() {
       </div>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProducts.map((product) => (
           <ProductCard key={product.slug} product={product} showSecondaryCta />
         ))}

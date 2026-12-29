@@ -158,7 +158,7 @@ export default function ApplicationsPage() {
                         href="/products"
                         className="inline-flex items-center gap-2 rounded-full border border-[#101316]/30 text-[#101316] px-6 h-11 text-sm font-medium hover:border-[#101316] transition-colors"
                       >
-                        Compare PI &amp; TR Grades
+                        Compare PI, TR &amp; CO Grades
                       </Link>
                     </div>
                   </div>

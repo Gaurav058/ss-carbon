@@ -18,7 +18,7 @@ export const PRODUCT_DROPDOWN_LINKS = [
   {
     label: "All Products Overview",
     href: "/products",
-    sublabel: "Compare PI & TR across Powder and Beads",
+    sublabel: "Compare PI, TR & CO (Coated) across Powder and Beads",
   },
   {
     label: "SS Carbon – PI Powder",
@@ -39,5 +39,15 @@ export const PRODUCT_DROPDOWN_LINKS = [
     label: "SS Carbon – TR Beads",
     href: "/products/tr-beads",
     sublabel: "Grade TR • Beads Form",
+  },
+  {
+    label: "SS Carbon – CO Powder",
+    href: "/products/co-powder",
+    sublabel: "Grade CO (Coated) • Powder Form",
+  },
+  {
+    label: "SS Carbon – CO Beads",
+    href: "/products/co-beads",
+    sublabel: "Grade CO (Coated) • Beads Form",
   },
 ];

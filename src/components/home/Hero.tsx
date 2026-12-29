@@ -106,7 +106,7 @@ export function Hero() {
                 Grades Supplied
               </div>
               <div className="mt-1 font-display text-sm font-semibold text-white">
-                PI &amp; TR (Powder / Beads)
+                PI, TR &amp; CO (Coated) (Powder / Beads)
               </div>
             </div>
             <div>

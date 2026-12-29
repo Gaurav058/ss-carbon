@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/products";
 import { canonicalUrl } from "@/lib/seo";
 
-const LAST_MODIFIED = "2026-12-20";
+const LAST_MODIFIED = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: {

@@ -7,9 +7,9 @@ import { ContactCTA } from "@/components/home/ContactCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
-const PRODUCTS_TITLE = "Products — Recovered Carbon Black Grades";
+const PRODUCTS_TITLE = "Products — Recovered Carbon Black Grades (PI, TR & CO)";
 const PRODUCTS_DESCRIPTION =
-  "Explore all four SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: PI Powder, PI Beads, TR Powder, and TR Beads.";
+  "Explore all six SS Carbon Recovered Carbon Black variants from Shri Shyam Corporation: PI Powder, PI Beads, TR Powder, TR Beads, CO Powder, and CO Beads.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PRODUCTS_TITLE,
@@ -22,6 +22,9 @@ export const metadata: Metadata = buildPageMetadata({
     "SS Carbon PI Beads",
     "SS Carbon TR Powder",
     "SS Carbon TR Beads",
+    "SS Carbon CO Powder",
+    "SS Carbon CO Beads",
+    "SS Carbon CO (Coated)",
     "Recovered Carbon Black Grades",
   ],
 });
@@ -44,7 +47,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="SS Carbon Product Catalogue"
         title="Recovered Carbon Black. Multiple Grades. Multiple Forms."
-        description="Explore all four confirmed SS Carbon grades across Powder and Beads forms. Technical data sheets and sample quantities are available directly on request."
+        description="Explore all six confirmed SS Carbon grades across PI, TR, and CO (Coated) in Powder and Beads forms. Technical data sheets and sample quantities are available directly on request."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
       />
 
@@ -56,7 +59,7 @@ export default function ProductsPage() {
 
       <ContactCTA
         title="Need a Grade Data Sheet or Material Sample?"
-        description="Specify your required grade (PI or TR) and form (Powder or Beads) to discuss technical parameters and dispatch."
+        description="Specify your required grade (PI, TR, or CO (Coated)) and form (Powder or Beads) to discuss technical parameters and dispatch."
       />
     </>
   );
